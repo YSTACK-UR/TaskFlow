@@ -1,0 +1,237 @@
+Ran list workspace files
+Ran check Node and npm versions
+Created package.json
+Created vite.config.js
+Created index.html
+Ran install npm dependencies
+Created storage.js
+Created taskHelpers.js
+Created index.css
+Created main.jsx
+Created App.css
+Created Header.jsx
+Created WelcomeSection.jsx
+Created TaskStats.jsx
+Created TaskInput.jsx
+Created TaskFilters.jsx
+Created TaskItem.jsx
+Created TaskList.jsx
+Created ConfirmDialog.jsx
+Created Toast.jsx
+Created App.jsx
+Ran build Vite production bundle
+Canceled start Vite preview server
+Used tool: invoke_subagent
+
+I've built **TaskFlow** (`e:\TaskFlow`) and started the preview server at `http://localhost:4173/`. A browser QA agent is now verifying all features, LocalStorage persistence, and desktop/tablet/mobile layouts. I'll share the results once it finishes.
+
+Ran run TaskFlow utility and storage tests · Exited with code 1
+Ran re-run utility and storage assertions
+Ran verify preview server HTTP status
+Killed task Start Vite preview server
+
+I have built **TaskFlow – Plan Smart. Stay Productive.** in `e:\TaskFlow` as a lightweight, responsive React.js (Vite) to-do list application using a **Soft Lavender & White** theme, **Lucide React** icons, and browser **LocalStorage** persistence.
+
+### Project Structure
+
+- [index.html](file:///e:/TaskFlow/index.html) — Inline SVG checkmark favicon (no external network requests), responsive viewport meta, theme color `#7655C8`.
+- [package.json](file:///e:/TaskFlow/package.json) & [vite.config.js](file:///e:/TaskFlow/vite.config.js) — Minimal setup with `react`, `react-dom`, `lucide-react`, and Vite.
+- [src/index.css](file:///e:/TaskFlow/src/index.css) & [src/App.css](file:///e:/TaskFlow/src/App.css) — CSS custom properties for your Soft Lavender & White palette (`#7655C8`, `#6343B2`, `#F5F2FC`, `#FFFFFF`, `#28243A`, `#827D91`, `#35A77A`, `#EAE5F3`), mobile-first Flexbox/Grid layout, touch-friendly targets, reduced-motion support, and overflow protection.
+- [src/utils/storage.js](file:///e:/TaskFlow/src/utils/storage.js) — Safe LocalStorage load/save under `taskflow_tasks_v1` with JSON/shape/date/priority validation and exception handling.
+- [src/utils/taskHelpers.js](file:///e:/TaskFlow/src/utils/taskHelpers.js) — Unique ID generation (`crypto.randomUUID()` with fallback), priority config, and local-timezone due-date status formatting (`Today`, `Tomorrow`, `Overdue`, upcoming).
+- [src/components/Header.jsx](file:///e:/TaskFlow/src/components/Header.jsx) — Sticky responsive header with TaskFlow checkmark logo, title, tagline, desktop navigation links, and current date (compact on narrow screens).
+- [src/components/WelcomeSection.jsx](file:///e:/TaskFlow/src/components/WelcomeSection.jsx) — Displays `"Good Day! 👋"`, `"What's your plan for today?"`, and description.
+- [src/components/TaskStats.jsx](file:///e:/TaskFlow/src/components/TaskStats.jsx) — Live Total, Completed, Pending, and Completion `%` dashboard with progress bar (handles 0 tasks cleanly).
+- [src/components/TaskInput.jsx](file:///e:/TaskFlow/src/components/TaskInput.jsx) — Add-task form with title, optional description, priority (Low/Medium/High), optional due date, whitespace trimming, and empty-submission validation.
+- [src/components/TaskFilters.jsx](file:///e:/TaskFlow/src/components/TaskFilters.jsx) — All/Pending/Completed tabs with live counts, title search field with clear button, and `Clear Completed` trigger.
+- [src/components/TaskList.jsx](file:///e:/TaskFlow/src/components/TaskList.jsx) — Task list plus friendly empty states for zero tasks, no search matches, and filtered empty views.
+- [src/components/TaskItem.jsx](file:///e:/TaskFlow/src/components/TaskItem.jsx) — Custom accessible checkbox, priority badge, due-date badge, visual completed styling, inline edit mode (with validation & `Escape` cancel), and delete button.
+- [src/components/ConfirmDialog.jsx](file:///e:/TaskFlow/src/components/ConfirmDialog.jsx) — Accessible confirmation dialog (`role="alertdialog"`) for deleting a task or clearing all completed tasks.
+- [src/components/Toast.jsx](file:///e:/TaskFlow/src/components/Toast.jsx) — Lightweight dismissible notification toast for task actions.
+- [src/App.jsx](file:///e:/TaskFlow/src/App.jsx) — State orchestration with `useState`, `useEffect`, `useMemo`, `useCallback`, and `React.memo` on leaf/presentational components.
+
+### Verification Summary
+
+- **Production build (`npm run build`)**: Passed in `2.12s` with zero errors or warnings.
+  - `dist/index.html`: `0.99 kB` (gzip `0.56 kB`)
+  - `dist/assets/index-*.css`: `18.31 kB` (gzip `4.07 kB`)
+  - `dist/assets/index-*.js`: `171.81 kB` (gzip `53.53 kB`)
+- **Automated utility & storage tests (Node)**: Passed all assertions for missing/corrupt/non-array LocalStorage recovery, task normalization, save/reload round-trip, quota/security exceptions, 500 unique IDs, due-date status formatting, and completion percentage math (including 0 tasks).
+- **Preview server HTTP check**: Returned `200` on `http://localhost:4173/`.
+- **Interactive browser QA**: Not completed because Chrome remote debugging wasn't enabled on this machine (`DevToolsActivePort` not found at `C:\Users\hp\AppData\Local\Google\Chrome\User Data\DevToolsActivePort`). To have me run live end-to-end UI and responsive viewport checks, enable remote debugging at `chrome://inspect/#remote-debugging` in Chrome and let me know.
+
+### Running Locally
+
+```powershell
+cd e:\TaskFlow
+npm run dev
+```
+
+For the production build preview:
+
+```powershell
+npm run build
+npm run preview
+```
+
+
+
+
+-----------------------------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------------------------
+Ran list TaskFlow project files
+
+Here is a read-only overview of how **TaskFlow** is implemented (no files were touched or modified).
+
+---
+
+### 1. Languages, Stack & Tooling
+
+- **Languages:** JavaScript (ES6+ / JSX), HTML5, CSS3
+- **UI Library:** React `18.3.1` using Hooks (`useState`, `useEffect`, `useMemo`, `useCallback`, `useRef`) and `React.memo`
+- **Icons:** `lucide-react` (`^0.469.0`)
+- **Build Tool & Dev Server:** Vite `6.0.7` with `@vitejs/plugin-react` (`4.3.4`), build target `es2020`, sourcemaps disabled
+- **Persistence:** Browser `localStorage` only (no backend, no database, no authentication, no external API/font/image requests)
+
+---
+
+### 2. Implementation Flow (Start to Finish)
+
+1. **Environment & scaffolding:** Verified Node/npm (`v22.23.1` / `10.9.8`), created [package.json](file:///e:/TaskFlow/package.json), [vite.config.js](file:///e:/TaskFlow/vite.config.js), and [index.html](file:///e:/TaskFlow/index.html) (inline SVG favicon), and installed dependencies.
+2. **Utilities & styling:** Built LocalStorage persistence/normalization ([storage.js](file:///e:/TaskFlow/src/utils/storage.js)), ID/date/priority helpers ([taskHelpers.js](file:///e:/TaskFlow/src/utils/taskHelpers.js)), global design tokens ([index.css](file:///e:/TaskFlow/src/index.css)), mobile-first layout & component styles ([App.css](file:///e:/TaskFlow/src/App.css)), and entry mount ([main.jsx](file:///e:/TaskFlow/src/main.jsx)).
+3. **UI components & state orchestration:** Built all modular components under `src/components/` and wired centralized state and handlers in [App.jsx](file:///e:/TaskFlow/src/App.jsx).
+4. **Build & verification:** Built the production bundle with `npm run build` (`dist/`), ran automated Node assertions against `storage.js`, `taskHelpers.js`, and completion math, and checked preview HTTP status (`200`). *(Interactive browser QA via Chrome DevTools could not connect because Chrome remote debugging wasn't enabled.)*
+
+---
+
+### 3. Project Files & Responsibilities
+
+**Root configuration & generated output**
+- [package.json](file:///e:/TaskFlow/package.json) — Dependencies and scripts (`dev`, `build`, `preview`)
+- [package-lock.json](file:///e:/TaskFlow/package-lock.json) — Locked dependency tree
+- [vite.config.js](file:///e:/TaskFlow/vite.config.js) — Vite React plugin, dev port (`5173`), ES2020 build target
+- [index.html](file:///e:/TaskFlow/index.html) — Document shell, meta tags, `#7655C8` theme color, inline SVG checkmark favicon, `#root` mount node
+- [notes_flow.txt](file:///e:/TaskFlow/notes_flow.txt) — Separate text file present in the root (not imported or used by the app runtime)
+- `dist/` — Built production bundle (`index.html`, minified CSS & JS)
+
+**Entry & Styles**
+- [src/main.jsx](file:///e:/TaskFlow/src/main.jsx) — Mounts `<App />` inside `<StrictMode>`
+- [src/index.css](file:///e:/TaskFlow/src/index.css) — CSS variables (Soft Lavender & White palette), resets, focus-visible outlines, `.sr-only`, `prefers-reduced-motion`
+- [src/App.css](file:///e:/TaskFlow/src/App.css) — Mobile-first Flexbox/Grid layouts, cards, forms, badges, toast, confirmation dialog, and responsive breakpoints (`max-width: 399px`, `min-width: 600px`, `min-width: 768px`)
+
+**Utilities**
+- [src/utils/storage.js](file:///e:/TaskFlow/src/utils/storage.js) — `loadTasks()` and `saveTasks()` using key `taskflow_tasks_v1`; safely validates and normalizes stored data
+- [src/utils/taskHelpers.js](file:///e:/TaskFlow/src/utils/taskHelpers.js) — `PRIORITY_OPTIONS`, `PRIORITY_LABELS`, `generateTaskId()`, `getTodayISO()`, `formatHeaderDate()`, `formatShortDate()`, and `formatDueDate()` (local-timezone comparison)
+
+**Orchestrator & Components**
+- [src/App.jsx](file:///e:/TaskFlow/src/App.jsx) — Owns application state (`tasks`, `filter`, `searchQuery`, `toast`, `confirmState`, `currentDate`), LocalStorage sync, derived stats/counts/filtered list, and memoized CRUD/UI handlers
+- [src/components/Header.jsx](file:///e:/TaskFlow/src/components/Header.jsx) — Sticky header with logo mark, title/tagline, desktop anchor nav (`Overview`, `Add Task`, `My Tasks`), and responsive current date pill
+- [src/components/WelcomeSection.jsx](file:///e:/TaskFlow/src/components/WelcomeSection.jsx) — Static greeting (`"Good Day! 👋"`, `"What's your plan for today?"`, description)
+- [src/components/TaskStats.jsx](file:///e:/TaskFlow/src/components/TaskStats.jsx) — 4-card stats dashboard (Total, Completed, Pending, Completion `%` + progress bar)
+- [src/components/TaskInput.jsx](file:///e:/TaskFlow/src/components/TaskInput.jsx) — Local form state for adding tasks (title, optional description, priority, optional due date) with inline validation
+- [src/components/TaskFilters.jsx](file:///e:/TaskFlow/src/components/TaskFilters.jsx) — Filter tabs (`All`, `Pending`, `Completed`) with counts, title search input with clear button, result summary, and `Clear Completed` button
+- [src/components/TaskList.jsx](file:///e:/TaskFlow/src/components/TaskList.jsx) — Renders task items or contextual empty states (no tasks, no search matches, empty filtered view with reset button)
+- [src/components/TaskItem.jsx](file:///e:/TaskFlow/src/components/TaskItem.jsx) — Displays single task (checkbox, title, optional description, priority badge, due-date badge, Done badge, Edit/Delete actions) and toggles into an inline edit form with `Escape` cancel
+- [src/components/ConfirmDialog.jsx](file:///e:/TaskFlow/src/components/ConfirmDialog.jsx) — Accessible modal (`role="alertdialog"`, focuses Cancel on open, closes on `Escape` or backdrop click) for single delete and clear-completed confirmation
+- [src/components/Toast.jsx](file:///e:/TaskFlow/src/components/Toast.jsx) — Auto-dismissing (`3s`) status notification banner (`aria-live="polite"`)
+
+---
+
+### 4. Architecture
+
+The app follows **unidirectional React data flow** with a single source of truth in `App.jsx`:
+
+- **Global/shared state** lives in `App.jsx`:
+  - `tasks` (lazy-initialized via `useState(() => loadTasks())`)
+  - `filter` (`'all' | 'pending' | 'completed'`)
+  - `searchQuery` (string)
+  - `toast` (`{ id, message, type } | null`)
+  - `confirmState` (dialog configuration object or `null`)
+  - `currentDate` (`Date`, initialized once on mount)
+- **Derived state** is computed with `useMemo` (never duplicated in state):
+  - `stats` (`total`, `completed`, `pending`, `percentage`)
+  - `filterCounts` (`all`, `pending`, `completed`)
+  - `filteredTasks` (applies `filter` **and** case-insensitive `title` search together)
+- **Ephemeral UI state** stays local to the component that owns it:
+  - `TaskInput` holds draft inputs and add-form error state.
+  - `TaskItem` holds `isEditing`, edit draft fields, and edit error state.
+- **Re-render optimization:** Handlers in `App.jsx` use `useCallback`, and presentational/list/item components are wrapped in `React.memo`.
+
+---
+
+### 5. Data Flow
+
+```text
+User Action
+   │
+   ├─► Add Task (TaskInput)
+   │      └─► trims & validates → onAddTask() → prepends task to `tasks` → Toast ("success")
+   │
+   ├─► Toggle Complete (TaskItem checkbox)
+   │      └─► onToggleComplete(id) → flips `task.completed` in `tasks`
+   │
+   ├─► Edit Task (TaskItem inline form)
+   │      └─► trims & validates → onUpdateTask(id, updates) → merges into `tasks` → Toast ("success")
+   │
+   ├─► Delete Task / Clear Completed (TaskItem / TaskFilters)
+   │      └─► opens ConfirmDialog (`confirmState`)
+   │             ├─► Cancel → clears `confirmState`
+   │             └─► Confirm → filters `tasks` → Toast ("info")
+   │
+   └─► Filter / Search (TaskFilters)
+          └─► updates `filter` / `searchQuery` → recomputes `filteredTasks` (does not mutate `tasks`)
+
+Whenever `tasks` changes:
+   ├─► useEffect calls saveTasks(tasks) → writes JSON to localStorage["taskflow_tasks_v1"]
+   ├─► useMemo recalculates stats, filterCounts, and filteredTasks
+   └─► TaskStats, TaskFilters, and TaskList re-render with updated props
+```
+
+**Task object shape stored in `localStorage`:**
+
+```js
+{
+  id: string,          // crypto.randomUUID() with timestamp+random fallback
+  title: string,       // trimmed, non-empty
+  description: string, // trimmed, optional ("" when empty)
+  priority: "low" | "medium" | "high",
+  dueDate: string,     // "YYYY-MM-DD" or ""
+  completed: boolean,
+  createdAt: string    // ISO timestamp
+}
+```
+
+---
+
+### 6. Constraints & Validations
+
+- **Add form (`TaskInput.jsx`):**
+  - Uses `noValidate` so custom accessible inline errors (`role="alert"`, `aria-invalid`, `aria-describedby`) are shown instead of native browser popups.
+  - Rejects empty or whitespace-only titles (`title.trim()`).
+  - Trims title and description before saving; resets fields and error after successful submit.
+  - Input length limits: title `maxLength={140}`, description `maxLength={500}`.
+  - Defaults priority to `'medium'`; description and due date are optional.
+- **Inline edit form (`TaskItem.jsx`):**
+  - Rejects empty or whitespace-only titles and keeps edit mode open with an inline error.
+  - Trims title and description; same `maxLength` caps (`140` / `500`).
+  - Resets draft state when leaving edit mode or receiving updated task props.
+  - Supports `Escape` key to cancel editing.
+- **Search & filtering (`App.jsx`):**
+  - Search matches **task titles only** (case-insensitive, trimmed query).
+  - Filter and search are combined with logical AND.
+  - `Clear Completed` button only renders when `counts.completed > 0`.
+- **Statistics (`App.jsx`):**
+  - `percentage = total === 0 ? 0 : Math.round((completed / total) * 100)` — guards against divide-by-zero / `NaN`.
+- **LocalStorage safety (`storage.js`):**
+  - Checks for `window` and `window.localStorage` availability.
+  - Wraps `getItem` / `JSON.parse` / `setItem` in `try/catch` (handles corrupt JSON, quota exceeded, or blocked storage without crashing).
+  - If parsed data is not an array, returns `[]`.
+  - Per-item normalization drops non-objects and items with empty titles, generates an `id` if missing, falls back invalid priorities to `'medium'`, clears invalid date strings not matching `/^\d{4}-\d{2}-\d{2}$/`, coerces `completed` to boolean, and defaults `createdAt` to current ISO time.
+- **Due date handling (`taskHelpers.js`):**
+  - Strictly checks `/^\d{4}-\d{2}-\d{2}$/` and constructs `new Date(year, month - 1, day)` in **local time** to avoid UTC timezone off-by-one shifts.
+  - Labels dates as `Overdue · <date>`, `Today`, `Tomorrow`, or `<date>` (including year if different from current year). Completed tasks render dates with neutral styling instead of overdue/today highlights.
+- **Scope & UI constraints:**
+  - Frontend-only (no multi-user sync, accounts, drag-and-drop sorting, or reminders).
+  - Mobile-first with no horizontal scroll (`overflow-x: hidden`, `min-width: 0` on flex/grid children, `overflow-wrap: anywhere` on task text).
+  - Custom checkbox, dialogs, filters, and icon buttons use ARIA attributes (`role="checkbox"`, `aria-checked`, `aria-pressed`, `role="alertdialog"`, `aria-modal`, `role="status"`, `aria-live="polite"`).
+  - `ConfirmDialog` currently handles keyboard `Escape` and initial focus on Cancel (no full focus-trap loop on Tab).
