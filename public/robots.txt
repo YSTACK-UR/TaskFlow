@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://task-flow-one-gray-46.vercel.app/sitemap.xml
